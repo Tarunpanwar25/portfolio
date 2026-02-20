@@ -100,33 +100,34 @@ const Cursor = () => {
    PAGE LOADER (93grados style)
    ════════════════════════════════════ */
 const Loader = ({ onDone }) => {
+  const [exiting, setExiting] = useState(false);
+
+  useEffect(() => {
+    const t1 = setTimeout(() => setExiting(true), 1400);
+    const t2 = setTimeout(() => onDone(), 2300);
+    return () => { clearTimeout(t1); clearTimeout(t2); };
+  }, []);
+
   return (
     <AnimatePresence>
-      <motion.div
-        className="loader"
-        initial={{ opacity: 1 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0, y: '-100%' }}
-        transition={{ duration: 0.9, ease: EX }}
-        onAnimationComplete={() => { }}
-      >
+      {!exiting && (
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: EX }}
-          className="loader-text"
+          key="loader"
+          className="loader"
+          initial={{ opacity: 1 }}
+          exit={{ opacity: 0, y: '-100%' }}
+          transition={{ duration: 0.9, ease: EX }}
         >
-          TP<span>.</span>
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: EX }}
+            className="loader-text"
+          >
+            TP<span>.</span>
+          </motion.div>
         </motion.div>
-        {/* Exit after 1.4s */}
-        <motion.div
-          initial={false}
-          animate={{ opacity: 0, y: '-100%' }}
-          transition={{ delay: 1.3, duration: 0.9, ease: EX }}
-          onAnimationComplete={onDone}
-          style={{ position: 'absolute', inset: 0 }}
-        />
-      </motion.div>
+      )}
     </AnimatePresence>
   );
 };
